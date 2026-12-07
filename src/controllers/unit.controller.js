@@ -1,5 +1,6 @@
 import { Unit } from "../models/unit.model.js";
 import { Supporter } from "../models/supporter.model.js";
+import { recordCountUpdate } from "../models/campaign-state.model.js";
 
 const unitMatch = (name) => ({ $or: [{ unit: name }, { team: name }] });
 
@@ -57,6 +58,7 @@ export async function adjustSupportCount(req, res, next) {
       );
     if (!unit) return res.status(409).json({ error: "Cannot subtract more than the manually added count" });
     const individualCount = await Supporter.countDocuments(unitMatch(name));
+    await recordCountUpdate();
     res.json({ name, count: unit.supportCount + individualCount, adjustableCount: unit.supportCount });
   } catch (error) {
     next(error);

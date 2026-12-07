@@ -33,7 +33,7 @@ curl -X POST http://localhost:4000/api/campaign/supporters \
   -d '{"unit":"WARD 01"}'
 ```
 
-The stats response has the shape `{ "acceptedCount": 1, "topUnits": [{ "name": "WARD 01", "count": 1 }] }`. Counts include individual supporter records and the unit's added support count. The frontend reads these live totals and its admin page uses the protected routes.
+The stats response has the shape `{ "acceptedCount": 1, "topUnits": [{ "name": "WARD 01", "count": 1 }], "lastUpdatedAt": "2026-12-07T10:30:00.000Z" }`. Counts include individual supporter records and the unit's added support count. `lastUpdatedAt` records the latest count change and is `null` when no update time is known. For existing data without a recorded change, the API uses the latest unit or supporter timestamp as a best-effort starting value. The frontend reads these live totals and its admin page uses the protected routes.
 An adjustment must be a nonzero whole number no greater than 10000 in magnitude. Subtraction cannot exceed that unit's manually added count; individual supporter records can be removed separately.
 
 ## Structure
